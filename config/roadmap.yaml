@@ -1,0 +1,8 @@
+phases:
+  - {number: 0, name: "Define", window: "Weeks 1-3", deliverable: "Confirm audience, tasks, hardware, app versions", gate: "Approve small scope", status: "not_started"}
+  - {number: 1, name: "Desktop prototype", window: "Months 1-2", deliverable: "Bootable image, desktop, networking, updates", gate: "Core tasks on reference PC", status: "not_started"}
+  - {number: 2, name: "App compatibility", window: "Months 3-4", deliverable: "Native apps, Wine profiles, catalogue", gate: "Task-based tests per app", status: "not_started"}
+  - {number: 3, name: "Installer & recovery", window: "Months 5-6", deliverable: "USB install, recovery, prep launcher", gate: "Interrupted install and recovery pass", status: "not_started"}
+  - {number: 4, name: "Integrated alpha", window: "Months 7-9", deliverable: "Account setup, Software Centre, diagnostics, CyberKaribuni", gate: "No critical boot/data-loss/billing/lock failures", status: "not_started"}
+  - {number: 5, name: "Limited pilot", window: "Months 10-12", deliverable: "Small supported hardware group", gate: "Real tasks and updates succeed", status: "not_started"}
+  - {number: 6, name: "Broader release", window: "Months 13-15+", deliverable: "Expanded coverage where evidence supports", gate: "Accurate requirements published", status: "not_started"}

@@ -1,0 +1,36 @@
+gates:
+  - id: boot_recovery
+    phase: "Installer & recovery"
+    description: "Install, boot, restart, recover on every supported model"
+    required_evidence: ["cold boot log", "interrupted update test", "recovery drill"]
+    status: pending
+  - id: data_handling
+    phase: "Installer & recovery"
+    description: "Accurate disk/deletion scope; unrelated disks untouched"
+    required_evidence: ["disk selection audit", "backup restore proof"]
+    status: pending
+  - id: apps
+    phase: "App compatibility"
+    description: "Representative user tasks pass; versions recorded"
+    required_evidence: ["task-based test results", "known defects list"]
+    status: pending
+  - id: performance
+    phase: "Desktop prototype"
+    description: "Agreed boot/idle/working-task targets on named hardware"
+    required_evidence: ["measured benchmarks with specs"]
+    status: pending
+  - id: updates
+    phase: "Integrated alpha"
+    description: "Trusted sources, failure handling, rollback, data preservation"
+    required_evidence: ["update test log", "rollback test"]
+    status: pending
+  - id: cybercafe
+    phase: "Integrated alpha"
+    description: "Locking, monitors, payments, cleanup, reconnect, unattended restart"
+    required_evidence: ["cybercafe workflow test plan", "billing rule verification"]
+    status: pending
+  - id: maintenance
+    phase: "Broader release"
+    description: "Owners assigned for vulnerabilities, regressions, support, lifetimes"
+    required_evidence: ["maintenance ownership document"]
+    status: pending

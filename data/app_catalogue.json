@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Firefox",
+    "category": "web_everyday",
+    "exact_version": "128.5.0esr",
+    "status": "supported",
+    "approach": "native",
+    "test_task": "Open 5 tabs and a PDF",
+    "release_decision": "include"
+  },
+  {
+    "name": "LibreOffice Writer",
+    "category": "web_everyday",
+    "exact_version": "24.8.3",
+    "status": "supported",
+    "approach": "native",
+    "test_task": "Edit and export a two-page document",
+    "release_decision": "include"
+  },
+  {
+    "name": "Example Windows App",
+    "category": "windows_desktop",
+    "exact_version": "3.2.1",
+    "status": "partial",
+    "approach": "wine-profile",
+    "wine_config": "profiles/example-3.2.1.json",
+    "known_defects": ["installer plugin fails"],
+    "test_task": "Create and save a document",
+    "release_decision": "include-with-note"
+  }
+]

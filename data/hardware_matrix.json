@@ -1,0 +1,12 @@
+[
+  {
+    "model": "Reference-PC-A",
+    "cpu": "Intel i3-6100",
+    "gpu": "Intel HD 530",
+    "ram_gb": 4,
+    "storage": "ssd",
+    "firmware": "uefi",
+    "disk_layout": "gpt",
+    "checks": {"wifi": true, "ethernet": true, "graphics": true, "sound": true, "usb_storage": true, "display_scaling": true, "multi_monitor": false, "suspend": true, "restart": true}
+  }
+]
