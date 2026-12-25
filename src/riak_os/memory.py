@@ -1,5 +1,6 @@
 from __future__ import annotations
 from .models import MemoryTier
+import math
 
 TIER_RULES = {
     MemoryTier.BELOW_2GB: {
@@ -22,6 +23,8 @@ TIER_RULES = {
 
 
 def classify(ram_gb: float) -> MemoryTier:
+    if not math.isfinite(ram_gb) or ram_gb <= 0:
+        raise ValueError("RAM must be a positive finite number")
     if ram_gb < 2:
         return MemoryTier.BELOW_2GB
     if ram_gb < 4:

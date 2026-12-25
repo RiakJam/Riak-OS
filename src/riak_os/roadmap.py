@@ -12,7 +12,7 @@ class Roadmap:
 
     @classmethod
     def load(cls, path: Path) -> "Roadmap":
-        raw = yaml.safe_load(path.read_text())
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
         return cls([Phase(**p) for p in raw["phases"]])
 
     def advance(self, phase_number: int) -> None:

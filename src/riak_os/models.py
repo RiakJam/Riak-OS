@@ -44,6 +44,7 @@ class AppEntry:
     known_defects: list[str] = field(default_factory=list)
     test_task: str = ""              # representative user task, not just launch
     release_decision: str = "pending"
+    test_evidence: list[str] = field(default_factory=list)
 
     def is_release_ready(self) -> bool:
         return (
@@ -51,6 +52,7 @@ class AppEntry:
             and bool(self.exact_version)
             and bool(self.test_task)
             and bool(self.release_decision) and self.release_decision != "pending"
+            and bool(self.test_evidence)
         )
 
 

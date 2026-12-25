@@ -49,6 +49,15 @@ class InstallerPrep:
         if p.firmware not in self.SUPPORTED_FIRMWARE:
             ok = False
             msgs.append(f"unsupported firmware {p.firmware}")
+        if p.boot_mode != p.firmware:
+            ok = False
+            msgs.append("boot mode does not match selected firmware")
+        if p.disk_layout not in ("gpt", "mbr"):
+            ok = False
+            msgs.append("unknown disk layout")
+        if p.firmware == "uefi" and p.disk_layout != "gpt":
+            ok = False
+            msgs.append("UEFI prototype installation requires a GPT target")
         if p.encryption:
             msgs.append("encrypted disk detected: full backup required before proceed")
         if p.free_space_gb < self.MIN_FREE_SPACE_GB:
@@ -79,14 +88,19 @@ class InstallerPrep:
         if not fallback_preserved:
             ok = False
             msgs.append("a usable fallback must be preserved until installation starts")
-        msgs.append("preparation complete: reboot into independent installer to continue")
+        if ok:
+            msgs.append("Preparation conditions supplied by the caller are satisfied; this simulation stages no files and changes no boot settings.")
         return PrepResult(PrepStep.PREPARE_INSTALLER, ok, msgs)
 
     def run_preparation(self, image_verified: bool, fallback_preserved: bool) -> list[PrepResult]:
         """Run steps 1–4 only. Rebooting/replacement is out of scope here."""
-        return [
-            PrepResult(PrepStep.OPEN_SETUP, True, ["admin privileges confirmed"]),
-            self.check_pc(),
-            self.backup_and_choose(),
-            self.prepare_installer(image_verified, fallback_preserved),
-        ]
+        results = [PrepResult(PrepStep.OPEN_SETUP, True,
+            ["Read-only preparation simulation. Administrator privileges are neither requested nor verified."])]
+        for step, operation in ((PrepStep.CHECK_PC, self.check_pc),
+                (PrepStep.BACKUP_AND_CHOOSE, self.backup_and_choose),
+                (PrepStep.PREPARE_INSTALLER, lambda: self.prepare_installer(image_verified, fallback_preserved))):
+            if not results[-1].ok:
+                results.append(PrepResult(step, False, ["Skipped because an earlier preparation check failed."]))
+            else:
+                results.append(operation())
+        return results

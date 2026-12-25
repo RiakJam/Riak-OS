@@ -12,11 +12,11 @@ class HardwareRegistry:
 
     @classmethod
     def load(cls, path: Path) -> "HardwareRegistry":
-        raw = json.loads(path.read_text())
+        raw = json.loads(path.read_text(encoding="utf-8"))
         return cls([HardwareTarget(**t) for t in raw])
 
     def save(self, path: Path) -> None:
-        path.write_text(json.dumps([t.__dict__ for t in self.targets], indent=2))
+        path.write_text(json.dumps([t.__dict__ for t in self.targets], indent=2), encoding="utf-8")
 
     def models_failing(self) -> list[HardwareTarget]:
         return [t for t in self.targets if not t.fully_tested()]

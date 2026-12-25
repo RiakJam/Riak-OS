@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" viewBox="-12 -7 152 52" role="img" aria-label="Rk~O — Riak OS graphic logo">
+  <rect x="-12" y="-7" width="152" height="52" rx="10" fill="#171c31"/>
+  <g fill="none" stroke="#f1eff8" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 35V2H16L24 7V15L16 20H2M14 20L26 35"/>
+    <path d="M38 2V35M54 11L38 25M44 20L56 35"/>
+    <path d="M66 22C72 4 80 38 88 19"/>
+    <ellipse cx="112" cy="18.5" rx="14" ry="16.5"/>
+  </g>
+</svg>
